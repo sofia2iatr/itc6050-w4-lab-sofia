@@ -169,3 +169,11 @@ Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
 
 ### dbt test
 Done. PASS=5 WARN=0 ERROR=0 SKIP=0 TOTAL=5
+
+## Grain of fct_orders
+One row = one product line within one order.
+
+## dbt Materialization Trade-off
+A view re-runs the query every time someone opens it, which is slow on 500K rows.
+A table saves the result once so reads are fast, but takes up storage space.
+For a staging model that many people query often, I would switch to materialized: table.
